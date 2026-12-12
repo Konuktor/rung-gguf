@@ -1,6 +1,6 @@
 # Rung · GGUF upgrade patches
 
-**[Try the browser demo](https://konuktor.github.io/rung-gguf/)** · [Reproduce the benchmark](#run-locally) · [Report another pair](https://github.com/Konuktor/rung-gguf/issues/new)
+**[Try the browser demo](https://konuktor.github.io/rung-gguf/)** · [Hugging Face Space](https://huggingface.co/spaces/Konuktor92/rung-gguf) · [Reproduce the benchmark](#run-locally) · [Report another pair](https://github.com/Konuktor/rung-gguf/issues/new)
 
 An existing Qwen2.5-0.5B Q4_K_M file plus a **135.06 MB** patch reproduced the publisher’s **522.19 MB** Q5_K_M file byte for byte. A Zstandard patch against the same base took **325.29 MB**.
 
