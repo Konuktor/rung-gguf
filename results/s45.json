@@ -1,0 +1,33 @@
+{
+  "base": "s4.gguf",
+  "target": "s5.gguf",
+  "base_bytes": 105454432,
+  "base_sha256": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d",
+  "target_sha256": "731d0c9cf598dada9712242ceddcca88aa0502fc8f9b8f773917df9f9113463a",
+  "pack": {
+    "target_bytes": 112103776,
+    "literal_bytes": 1785952,
+    "literal_wire": 507785,
+    "reused_bytes": 42027264,
+    "reused_wire": 2242,
+    "predicted_bytes": 68290560,
+    "predicted_wire": 27592997,
+    "action": "pack",
+    "patch_bytes": 28103104,
+    "seconds": 4.419,
+    "saved_percent": 74.931
+  },
+  "patch_sha256": "c46b9a2a9b38550bfe994ff84b17733454a6402f9a2c17b76f0ea4ca14d37a31",
+  "apply": {
+    "target_bytes": 112103776,
+    "sha256": "731d0c9cf598dada9712242ceddcca88aa0502fc8f9b8f773917df9f9113463a",
+    "exact": true,
+    "action": "apply",
+    "patch_bytes": 28103104,
+    "seconds": 1.772,
+    "saved_percent": 74.931
+  },
+  "copy_and_zstd_bytes": 68807581,
+  "zstd_version": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+  "zstd_patch_bytes": 68298720
+}

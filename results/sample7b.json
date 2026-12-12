@@ -1,0 +1,42 @@
+{
+  "urls": [
+    "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/8911e8a47f92bac19d6f5c64a2e2095bd2f7d031/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/8911e8a47f92bac19d6f5c64a2e2095bd2f7d031/Qwen2.5-7B-Instruct-Q5_K_M.gguf"
+  ],
+  "note": "Three matrices only. Excludes shared patch header and GGUF metadata.",
+  "matrices": [
+    {
+      "name": "blk.0.attn_q.weight",
+      "source_offset": 452895424,
+      "source_bytes": 7225344,
+      "target_offset": 539828928,
+      "target_bytes": 8830976,
+      "patch_record_bytes": 3839317,
+      "exact": true,
+      "source_sha256": "3a6e62e757b86ad7c127f357f85572403aa1ebb3f3527e08b3480144f1c412d2",
+      "target_sha256": "1af165b5f83b54d04657a042802b2412a9155e87729661b1d2b045d1b8095998"
+    },
+    {
+      "name": "blk.14.attn_q.weight",
+      "source_offset": 1776812736,
+      "source_bytes": 7225344,
+      "target_offset": 2106655424,
+      "target_bytes": 8830976,
+      "patch_record_bytes": 3930031,
+      "exact": true,
+      "source_sha256": "2cd85d7a25acf9f21e544eb8323bb6746ea5d1516fc63f20f721745d719178f4",
+      "target_sha256": "6f79765b373f8d339bbe3e96199b6b89b2c41c8626e3457c522d8752c56edd30"
+    },
+    {
+      "name": "blk.27.attn_q.weight",
+      "source_offset": 4674327232,
+      "source_bytes": 7225344,
+      "target_offset": 5434479296,
+      "target_bytes": 8830976,
+      "patch_record_bytes": 4038963,
+      "exact": true,
+      "source_sha256": "5f448491753f2dc2128c986287b12f43ddad84cecef42aa1e66a0a2e4aa1d356",
+      "target_sha256": "7d385f66c07e531bdf283d8c5af203be768f5084f9053edcda4a1c53870391a2"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rung · Byte-exact GGUF upgrade patches</title><meta name="description" content="Compare GGUF upgrade patches and rebuild part of a Qwen 7B tensor locally in your browser.">
+<style>
+*{box-sizing:border-box}
+:root{--blue:#2541dc;--line:#c7ccc5;--ink:#1a211d;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;background:#f7f8f3;color:var(--ink);font:16px/1.45 Arial,sans-serif}
+body{margin:0 auto;width:min(92%,1000px);padding:22px 0 30px}header,.row,.segment,nav{display:flex;align-items:center;gap:14px;justify-content:space-between}header{padding-bottom:12px;border-bottom:2px solid}header strong{font-size:31px;font-weight:800;letter-spacing:-.06em;display:flex;align-items:center;gap:10px}
+button,select{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;font-weight:600;padding:9px 13px;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #ff862e;outline-offset:2px}button:hover{border-color:var(--blue);color:var(--blue)}a{color:var(--blue)}#lang{padding:4px 10px;font:14px var(--mono)}.eyebrow,small,code,.percent{font-family:var(--mono);font-weight:400}small{font-size:13px;color:#51574f}.eyebrow{font-size:13px;color:var(--blue);letter-spacing:.06em}
+h1{margin:25px 0 6px;font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.047em;text-wrap:balance}p{margin:6px 0 18px;color:#4c514a;line-height:1.48;max-width:78ch}
+nav{margin:22px 0 24px}select{font-size:15px;background:#fff;max-width:100%}.segment{gap:0;background:#e6e9e2;border-radius:7px;padding:3px} .segment button{font-size:15px;padding:7px 12px;border:1px solid transparent}
+button[aria-pressed=true]{background:white;border-color:#cdd1c9}
+.plot{display:grid;grid-template-columns:1fr 218px;gap:38px;align-items:center}
+.bar{height:22px;background:#e3e6de;border-radius:3px;overflow:hidden;margin:6px 0 16px}
+.bar span{display:block;background:#555d56;height:100%;transition:width .35s ease}#r0{background:#949d93}#r2{background:var(--blue)}
+.fig .row{font:15px var(--mono);font-weight:500}.fig .row:nth-child(5){color:var(--blue)}
+.metric{align-self:stretch;border-left:1px solid var(--line);padding-left:28px;display:flex;flex-direction:column;justify-content:center}
+.percent{color:var(--blue);font:700 60px/.98 Arial;letter-spacing:-.065em;margin:9px 0}
+#context{min-height:3em;font-size:15px}
+.proof{border-top:2px solid;padding:19px 0 5px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px}
+h2{font-size:25px;line-height:1.13;letter-spacing:-.032em;margin:0 0 7px}.proof p{font-size:15px;margin-bottom:6px}#test{background:var(--blue);border-color:var(--blue);color:white;padding:14px 20px}#test:hover{background:#182eae}
+#result{color:#156334;background:#e7f2e3;padding:13px;margin-top:8px;overflow-wrap:anywhere;font:14px/1.5 var(--mono)}#result:empty{display:none}footer{border-top:1px solid var(--line);margin-top:15px;padding:14px 0 5px;font-size:13px;color:#525750}details{margin-top:12px}summary{cursor:pointer;text-decoration:underline}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){.eyebrow{font-size:11px}nav{flex-direction:column;align-items:stretch;gap:8px}nav button{flex:1;padding:7px 4px!important}.plot,.proof{grid-template-columns:1fr;gap:10px}.metric{border:0;padding:0;flex-direction:row;align-items:center;gap:14px;justify-content:start}.percent{font-size:42px;white-space:nowrap}.fig .row{font-size:13px}.bar{height:16px;margin-bottom:14px}h1{margin-top:20px}#context{margin-top:12px}.proof{padding-top:18px}#tag{display:none}header{gap:5px}.row b{white-space:nowrap}select{font-size:14px}.segment button{font-size:13px}}
+.repo{font:600 15px Arial,sans-serif;text-decoration:none}.repo:hover{text-decoration:underline}header .row{gap:16px} @media(max-width:380px){header .row{gap:8px}.repo{font-size:14px}} </style>
+<header><strong><svg width="30" height="32" viewBox="0 0 30 32"><path fill="#2541dc" d="M0 22h30v8H0zm0-10h21v8H0zM0 2h12v8H0z"/></svg>Rung</strong><span id="tag" class="eyebrow">GGUF / 01</span><div class="row"><a class="repo" href="https://github.com/Konuktor/rung-gguf">GitHub ↗</a><button id="lang">RU</button></div></header>
+<h1 id="heading"></h1><p id="intro"></p>
+<nav><select id="model" aria-label="Model"><option>Qwen2.5 0.5B · Q4_K_M → Q5_K_M</option><option>SmolLM2 135M · Q4_K_M → Q5_K_M</option><option>SmolLM2 135M · Q4_K_M → Q8_0</option></select>
+<div class="segment"><button id="warm"></button><button id="cold"></button></div></nav>
+<section class="plot" aria-live="polite">
+<div class="fig">
+<div class="row"><span id="t0"></span><b id="v0"></b></div><div class="bar"><span id="r0"></span></div>
+<div class="row"><span id="t1"></span><b id="v1"></b></div><div class="bar"><span id="r1"></span></div>
+<div class="row"><span id="t2"></span><b id="v2"></b></div><div class="bar"><span id="r2"></span></div>
+</div>
+<div class="metric"><div class="percent" id="pct"></div><div id="desc"></div></div>
+</section>
+<p id="context"></p>
+<section class="proof"><div><h2 id="proofTitle"></h2><p id="testText"></p></div><button id="test"></button></section>
+<div role="status" id="result"></div>
+<footer><a href="https://github.com/Konuktor/rung-gguf/issues/new" id="contribute">Share a benchmark</a> · <span id="sources"></span> <a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/9217f5db79a29953eb74d5343926648285ec7e67">Qwen 0.5B</a> · <a href="https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/tree/09816acd5d99df7be770d85ea30822623dab342c">SmolLM2</a> · <a href="https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/tree/8911e8a47f92bac19d6f5c64a2e2095bd2f7d031">Qwen 7B</a>
+<details><summary id="meth"></summary><p id="more"></p><code id="hash"></code><pre>@@licenses@@</pre></details></footer>
+<script type="application/octet-stream" id="base">@@base@@</script><script type="application/octet-stream" id="patch">@@patch@@</script>
+<script>@@fzstd@@</script><script>@@decode@@</script>
+<script>
+const results=@@data@@;
+let ru=false,cold=false,ok=''
+const $=id=>document.getElementById(id)
+function render(){
+ const tr=(a,b)=>ru?a:b
+ const set=(id,a,b)=>$(id).textContent=tr(a,b)
+ document.documentElement.lang=tr('ru','en')
+ const r=results[$('model').selectedIndex], base=cold?r.base_bytes:0
+ const values=[r.pack.target_bytes,base+r.zstd_patch_bytes,base+r.pack.patch_bytes]
+ const fmt=n=>(n/1e6).toFixed(1).replace('.',tr(',','.'))+tr(' МБ',' MB')
+ set('lang','EN','RU')
+ set('tag','GGUF / ЗАГРУЗКА МОДЕЛЕЙ','GGUF / MODEL DELIVERY')
+ set('heading',cold?'Когда выгоднее скачать всё сразу':'Сколько можно сэкономить на загрузке?',cold?'When a direct download wins':'How much can you skip downloading?')
+ if(cold)set('intro','Если начинать без модели, к размеру патча нужно добавить всю версию Q4. Сравни общую загрузку с прямым скачиванием нужной версии.','Starting with no model, a two-step download includes both the Q4 file and the patch. Compare that total with downloading the target directly.')
+ else set('intro','Rung использует уже скачанную версию модели, чтобы собрать версию с более высокой разрядностью. Итоговый GGUF побайтно совпадает с файлом издателя.','Already have the Q4 file? A Rung patch rebuilds the publisher’s higher-precision GGUF from that exact file. The result matches byte for byte.')
+ set('warm','Q4 уже есть','I have Q4');set('cold','Начинаю с нуля','Starting from scratch')
+ $('warm').setAttribute('aria-pressed',String(!cold));$('cold').setAttribute('aria-pressed',String(cold))
+ set('t0','Целый файл','Full file');set('t1',cold?'Q4 + патч Zstd':'Патч Zstd',cold?'Q4 + Zstd patch':'Zstd patch');set('t2',cold?'Q4 + патч Rung':'Патч Rung',cold?'Q4 + Rung patch':'Rung patch')
+ values.forEach((v,i)=>{$('v'+i).textContent=fmt(v);$('r'+i).style.width=100*v/Math.max(...values)+'%'})
+ const diff=values[2]/values[0]-1
+ $('pct').textContent=(diff>0?'+':'−')+Math.abs(diff*100).toFixed(1).replace('.',tr(',','.'))+'%'
+ set('desc','трафика по сравнению с целым файлом','traffic compared with the full file')
+ set('context',cold?'Загрузка Q4 и патча вместе занимает больше трафика. Если точно знаешь, какая версия нужна, сразу бери её.':'Для каждой пары файлов нужен заранее подготовленный патч. Показаны размеры данных без сетевых заголовков. Затраты памяти и время ответа модели здесь не измеряются.',cold?'Downloading Q4 first and then a patch costs more. If you know which version you want, get it directly.':'A publisher has to prepare the patch for this exact pair. Sizes exclude transport overhead. Inference speed and memory use are outside this test.')
+ set('proofTitle','Восстанови фрагмент Qwen 7B','Rebuild part of Qwen 7B')
+ set('testText','32 строки из матрицы внимания слоя 14. В страницу встроены только исходный фрагмент Q4 и патч. Браузер соберёт Q5 и сверит SHA-256 локально.','32 rows of the attention query matrix from layer 14. Only the Q4 fixture and its patch are embedded. Your browser will rebuild Q5 and verify its SHA-256 locally.')
+ set('test',ok?'Проверить снова':'Проверить локально',ok?'Verify again':'Verify locally')
+ set('result',ok?'Совпало · 79 072 байта · SHA-256 '+ok:'',ok?'Match · 79,072 bytes · SHA-256 '+ok:'')
+ set('contribute','Поделиться замером','Share a benchmark');set('sources','Исходные файлы','Source files')
+ set('meth','Метод, контрольная сумма и лицензии','Method, checksum and licenses')
+ set('more','График построен по полным файлам двух моделей. Целые тензоры копируются, если они совпали. В изменившихся блоках из старых весов и новых масштабов вычисляется прогноз. Патч содержит масштабы и сжатую ошибку прогноза. Для сравнения применён zstd --patch-from на уровне 5. Проверка 7B идёт отдельно на уменьшенном файле GGUF с настоящими весами. Это фрагмент для теста, запускать его как модель нельзя. SHA-256 полного файла, выбранного на графике, приведён ниже.','Full-file benchmarks above. Matching tensors are copied. For changed blocks, the old weights and new scales predict the target codes. The patch carries the scales and compressed prediction errors. Baseline uses zstd --patch-from at level 5. The separate 7B test uses real rows wrapped in a tiny GGUF test fixture, which cannot run as a model. The selected full target SHA-256 follows.')
+ $('hash').style.overflowWrap='anywhere';$('hash').textContent=r.target_sha256
+}
+$('cold').onclick=()=>{cold=true;render()};$('warm').onclick=()=>{cold=false;render()};$('lang').onclick=()=>{ru=!ru;render()};$('model').onchange=render
+$('test').onclick=async()=>{try{ok=await reconstruct(base64('base'),base64('patch'));render()}catch(e){$('result').textContent='Error — '+e.message;console.error(e)}}
+render()
+</script></html>
